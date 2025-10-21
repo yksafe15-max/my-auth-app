@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resend Verification - Auth App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>🔁 Resend Verification Email</h2>
+        <form id="resend-verification-form">
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <button type="submit">Send Verification Email</button>
+        </form>
+        <div class="text-center mt-2">
+            <p><a href="login.html">Back to Login</a></p>
+        </div>
+        <div id="message"></div>
+    </div>
+    <script>
+        // Wait for window to fully load including all scripts
+        window.addEventListener('load', function() {
+            initializeResendVerification();
+        });
+
+        function initializeResendVerification() {
+            // Check if Supabase is loaded
+            if (typeof supabase === 'undefined') {
+                console.log('Waiting for Supabase to load...');
+                setTimeout(initializeResendVerification, 100);
+                return;
+            }
+
+            console.log('✅ Supabase loaded, initializing resend verification...');
+
+            // Initialize Supabase
+            const supabaseUrl = 'https://rxjjbcxhyygwqycsvhmw.supabase.co';
+            const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ4ampiY3hoeXlnd3F5Y3N2aG13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA3MDc1NDUsImV4cCI6MjA3NjI4MzU0NX0.0PPm4SkzsRssoHkbnZNM17jcSQgfqiFr3OveMdPu-y4';
+            const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+
+            // Resend verification handler
+            document.getElementById('resend-verification-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const messageDiv = document.getElementById('message');
+
+                const { error } = await supabaseClient.auth.resend({
+                    type: 'signup',
+                    email: email,
+                    options: {
+                        emailRedirectTo: `${window.location.origin}/login.html`
+                    }
+                });
+
+                if (error) {
+                    messageDiv.textContent = error.message;
+                    messageDiv.className = 'error';
+                    messageDiv.style.display = 'block';
+                } else {
+                    messageDiv.textContent = 'Verification email sent! Please check your inbox.';
+                    messageDiv.className = 'success';
+                    messageDiv.style.display = 'block';
+                }
+            });
+
+            console.log('✅ Resend verification form ready');
+        }
+    </script>
+</body>
+</html>

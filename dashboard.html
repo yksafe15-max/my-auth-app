@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Auth App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome to Your Dashboard! 👋</h2>
+        
+        <!-- Profile Picture Section -->
+        <div class="profile-section">
+            <h3>Profile Picture</h3>
+            <div class="avatar-section">
+                <div class="avatar-container">
+                    <img id="avatar-image" src="" alt="Profile Picture" class="avatar-image">
+                    <div id="avatar-placeholder" class="avatar-placeholder">
+                        <span>No Image</span>
+                    </div>
+                </div>
+                <div class="avatar-controls">
+                    <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                    <button type="button" id="avatar-upload-btn" class="btn-secondary">Upload Photo</button>
+                    <button type="button" id="avatar-remove-btn" class="btn-danger" style="display: none;">Remove Photo</button>
+                    <div id="avatar-message" class="avatar-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Information Display -->
+        <div class="profile-section">
+            <h3>Your Profile Information</h3>
+            <div class="profile-info">
+                <p><strong>Email:</strong> <span id="profile-email">Loading...</span></p>
+                <p><strong>Username:</strong> <span id="profile-username">Not set</span></p>
+                <p><strong>Full Name:</strong> <span id="profile-fullname">Not set</span></p>
+                <p><strong>Bio:</strong> <span id="profile-bio">Not set</span></p>
+                <p><strong>Website:</strong> <span id="profile-website">Not set</span></p>
+                <p><strong>Location:</strong> <span id="profile-location">Not set</span></p>
+                <p><strong>Member since:</strong> <span id="profile-created">Loading...</span></p>
+            </div>
+        </div>
+
+        <!-- Profile Update Form -->
+        <div class="profile-section">
+            <h3>Update Your Profile</h3>
+            <form id="profile-form">
+                <input type="text" id="username" placeholder="Username">
+                <input type="text" id="full_name" placeholder="Full Name">
+                <textarea id="bio" placeholder="Tell us about yourself..." rows="3"></textarea>
+                <input type="url" id="website" placeholder="Website URL (https://...)">
+                <input type="text" id="location" placeholder="Your Location">
+                <button type="submit">Update Profile</button>
+            </form>
+        </div>
+
+        <div id="message"></div>
+        <button id="logout-btn" class="btn-danger">Logout</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
